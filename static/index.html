@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NightPDF - every PDF in dark mode</title>
+<meta name="description" content="Convert any PDF to a real dark mode with VS Code-style code highlighting, remove watermarks, and convert PDF to Word, images and more.">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1a16'/%3E%3Cpath d='M21 20.5A9 9 0 0 1 12.5 7a9 9 0 1 0 12 12 9 9 0 0 1-3.5 1.5z' fill='%23d6a35c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="grain"></i></div>
+
+<nav class="nav glass">
+  <a class="brand" href="#/"><span class="logo"><svg viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z"/></svg></span>NightPDF</a>
+  <div class="nav-links">
+    <a href="#/" data-scroll="tools">Tools</a>
+    <a href="#/" data-scroll="how">How it works</a>
+    <a href="#/" data-scroll="privacy">Privacy</a>
+  </div>
+</nav>
+
+<main id="home" class="view">
+  <section class="hero">
+    <span class="eyebrow glass-pill">Hue-preserving · vector · code-aware</span>
+    <h1>Every PDF,<br><span class="grad">in dark mode.</span></h1>
+    <p class="lede">Not a cheap colour invert. Diagrams keep their colours, text stays sharp and selectable, and code is
+      re-coloured like your editor.</p>
+    <label class="drop hero-drop glass" id="heroDrop">
+      <input type="file" accept="application/pdf,.pdf" multiple hidden>
+      <div class="drop-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
+      <strong>Drop a PDF to go dark</strong>
+      <span>or click to choose · several at once is fine</span>
+    </label>
+  </section>
+
+  <section id="tools" class="section">
+    <h2>Everything for your PDFs</h2>
+    <div class="grid" id="toolGrid"></div>
+  </section>
+
+  <section id="how" class="section how">
+    <h2>Why it looks designed dark</h2>
+    <div class="how-grid">
+      <div class="glass card-lite"><b>OKLCH lightness flip</b><p>Only lightness is inverted in a perceptual colour space, so red stays red and blue stays blue. Plain inverts turn red into cyan.</p></div>
+      <div class="glass card-lite"><b>Still a real PDF</b><p>Colours are rewritten inside the PDF itself. Text stays selectable and searchable, and links and bookmarks survive.</p></div>
+      <div class="glass card-lite"><b>Code that reads like an editor</b><p>C, C++, Java, Python, JS and CLRS-style pseudocode are detected and redrawn token by token in your theme.</p></div>
+      <div class="glass card-lite"><b>Photos left alone</b><p>Real photos are detected and untouched. Diagrams and screenshots get the same dark transform.</p></div>
+    </div>
+  </section>
+
+  <footer id="privacy" class="footer">
+    <p><b>Privacy.</b> Files are processed on this server only and deleted automatically after <span id="ttl">60</span> minutes. Nothing is shared or kept.</p>
+    <p class="muted">Remove watermarks only from documents you own or have permission to edit. Copyright notices are always kept.</p>
+  </footer>
+</main>
+
+<main id="workspace" class="view" hidden>
+  <div class="ws glass">
+    <header class="ws-head">
+      <button class="icon-btn" id="backBtn" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="ws-title"><span class="tile sm" id="wsIcon"></span><div><h2 id="wsName"></h2><p id="wsDesc"></p></div></div>
+    </header>
+
+    <div class="ws-body">
+      <div class="col files-col">
+        <label class="drop glass-inset" id="wsDrop">
+          <input type="file" multiple hidden>
+          <div class="drop-icon sm"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
+          <strong id="dropLabel">Add files</strong>
+          <span id="dropHint"></span>
+        </label>
+        <ul class="file-list" id="fileList"></ul>
+        <div class="options" id="options"></div>
+      </div>
+
+      <div class="col preview-col" id="previewCol">
+        <div class="compare glass-inset" id="compare">
+          <div class="cmp-empty" id="cmpEmpty">Add a PDF to see a live before/after preview</div>
+          <img id="imgAfter" alt="After" draggable="false">
+          <div class="cmp-before" id="cmpBefore"><img id="imgBefore" alt="Before" draggable="false"></div>
+          <div class="cmp-handle" id="cmpHandle"><span></span></div>
+          <span class="tag tl">Original</span><span class="tag tr" id="afterTag">Dark</span>
+          <div class="cmp-loading" id="cmpLoading"><i></i></div>
+        </div>
+        <div class="pager">
+          <button class="icon-btn" id="prevPg" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span id="pgLabel">-</span>
+          <button class="icon-btn" id="nextPg" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <p class="preview-note" id="previewNote"></p>
+      </div>
+    </div>
+
+    <footer class="ws-foot">
+      <div class="progress" id="progress" hidden>
+        <div class="bar"><i id="progBar"></i></div>
+        <span id="progMsg">Starting...</span>
+      </div>
+      <div class="result glass-inset" id="result" hidden>
+        <div class="res-ico"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <div class="res-text"><b id="resName"></b><span id="resMeta"></span></div>
+        <a class="btn primary" id="resDl" href="#">Download</a>
+        <button class="btn ghost" id="resAgain">Start over</button>
+      </div>
+      <button class="btn primary big" id="runBtn" disabled>Convert</button>
+    </footer>
+  </div>
+</main>
+
+<div class="toasts" id="toasts"></div>
+<script src="app.js?v=3"></script>
+</body>
+</html>

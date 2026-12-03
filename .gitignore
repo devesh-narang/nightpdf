@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+tests/out/
+tests/pdfs/
+tests/big_360.pdf
+tests/locked.pdf
