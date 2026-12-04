@@ -1,14 +1,3 @@
----
-title: NightPDF
-emoji: 🌙
-colorFrom: indigo
-colorTo: purple
-sdk: docker
-app_port: 7860
-pinned: false
-short_description: Real dark mode for PDFs, code highlighting and PDF tools
----
-
 # NightPDF
 
 A website that turns any PDF into a **real dark mode**: hue-preserving, still vector, text still selectable.
@@ -47,32 +36,19 @@ python -m darkpdf big.pdf --pages 10-40 --no-code --bg "#1E1E1E"
 
 The repo is a single Docker image (`Dockerfile`), so it runs on any host that runs containers.
 
-### Option A: Hugging Face Spaces (free, recommended)
-Free CPU Spaces have 2 vCPU and 16 GB RAM, which is plenty, and you get an HTTPS URL like
-`https://<you>-nightpdf.hf.space`.
+### Option A: Render (free)
+`render.yaml` in this repo is a Render Blueprint, so there is nothing to configure by hand.
 
-1. Make a free account at huggingface.co, then **New Space** → name `nightpdf` → SDK **Docker** → *Blank* → Create.
-2. Push this folder to the Space. Fonts and test PDFs go through Git LFS (Hugging Face rejects plain binary
-   files; `.gitattributes` already marks them, and Git for Windows ships LFS):
-   ```powershell
-   git init
-   git lfs install
-   git remote add space https://huggingface.co/spaces/<you>/nightpdf
-   git add .
-   git commit -m "NightPDF"
-   git push space HEAD:main
-   ```
-   When git asks for a password, paste a Hugging Face **access token** with *write* permission
-   (Settings → Access Tokens).
-3. The Space builds the image (about 5–8 minutes the first time, because of LibreOffice) and then goes live.
-   The YAML block at the top of this README is the Space config (`sdk: docker`, `app_port: 7860`).
+1. Sign up at render.com with your GitHub account.
+2. **New → Blueprint** → pick this repository → **Apply**.
+3. The first build takes about 5–10 minutes (LibreOffice is large). After that, every push to `main` redeploys.
 
-Free Spaces go to sleep after 48 h without visitors and wake on the next visit (about 30 s).
+The free plan has 512 MB RAM, so the Blueprint runs one conversion at a time and caps uploads at 50 MB. Free
+services sleep after 15 minutes without visitors; the next visit wakes them in about a minute.
 
-### Option B: Render / Railway / Fly.io
-Create a new **Web Service from a Git repo** (push this folder to GitHub first), choose **Docker**, and set the
-port to `7860` (Render and Railway also pass `$PORT`, which the image respects). The free plans have
-512 MB RAM, so set `WORKERS=1` and `MAX_UPLOAD_MB=30`; big textbooks may still run out of memory there.
+### Option B: Hugging Face Spaces, Railway, Fly.io
+Any host that builds a `Dockerfile` works. The image listens on `$PORT` (default 7860). Docker Spaces on
+Hugging Face need a PRO subscription.
 
 ### Option C: Your own VPS
 ```bash

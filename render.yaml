@@ -1,0 +1,19 @@
+# Render Blueprint: New -> Blueprint -> pick this repo -> Apply.
+# The free plan has 512 MB RAM, so conversions run one at a time and uploads are capped.
+services:
+  - type: web
+    name: nightpdf
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/capabilities
+    autoDeploy: true
+    envVars:
+      - key: WORKERS
+        value: "1"
+      - key: MAX_UPLOAD_MB
+        value: "50"
+      - key: FILE_TTL_MIN
+        value: "30"
+      - key: JOBS_PER_HOUR
+        value: "40"
