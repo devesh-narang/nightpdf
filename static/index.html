@@ -3,116 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NightPDF - every PDF in dark mode</title>
-<meta name="description" content="Convert any PDF to a real dark mode with VS Code-style code highlighting, remove watermarks, and convert PDF to Word, images and more.">
-<meta name="theme-color" content="#0f0e0c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1a16'/%3E%3Cpath d='M21 20.5A9 9 0 0 1 12.5 7a9 9 0 1 0 12 12 9 9 0 0 1-3.5 1.5z' fill='%23d6a35c'/%3E%3C/svg%3E">
+<title>NightPDF - read your notes in dark mode</title>
+<meta name="description" content="Turn lecture slides, notes and textbooks into a real dark-mode PDF: colours keep their meaning, text stays selectable, code is highlighted. Also removes watermarks and converts PDF to Word, images and more.">
+<meta name="theme-color" content="#22382f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2322382f'/%3E%3Crect x='3' y='25' width='26' height='4' fill='%236e4b2e'/%3E%3Cpath d='M8 19V8l8 11V8' fill='none' stroke='%23e8eee4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='19' y='21' width='8' height='3' rx='1.5' fill='%23f2d46b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
-<div class="ambient" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="grain"></i></div>
 
-<nav class="nav glass">
-  <a class="brand" href="#/"><span class="logo"><svg viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z"/></svg></span>NightPDF</a>
-  <div class="nav-links">
+<header class="top">
+  <a class="brand" href="#/">NightPDF</a>
+  <nav class="nav-links" aria-label="Sections">
     <a href="#/" data-scroll="tools">Tools</a>
-    <a href="#/" data-scroll="how">How it works</a>
+    <a href="#/" data-scroll="how">Why it works</a>
     <a href="#/" data-scroll="privacy">Privacy</a>
-  </div>
-</nav>
+  </nav>
+  <p class="board-date" aria-label="Today's date">Date: <span id="boardDate"></span></p>
+</header>
 
 <main id="home" class="view">
   <section class="hero">
-    <span class="eyebrow glass-pill">Hue-preserving · vector · code-aware</span>
-    <h1>Every PDF,<br><span class="grad">in dark mode.</span></h1>
-    <p class="lede">Not a cheap colour invert. Diagrams keep their colours, text stays sharp and selectable, and code is
-      re-coloured like your editor.</p>
-    <label class="drop hero-drop glass" id="heroDrop">
-      <input type="file" accept="application/pdf,.pdf" multiple hidden>
-      <div class="drop-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
-      <strong>Drop a PDF to go dark</strong>
-      <span>or click to choose · several at once is fine</span>
-    </label>
+    <div class="hero-text">
+      <h1>Read your notes the way the board was written.</h1>
+      <p class="lede">NightPDF rewrites a lecture PDF in white-on-dark, like chalk on slate. Diagrams keep their colours,
+        text stays selectable, and code is highlighted the way your editor shows it.</p>
+      <label class="drop hero-drop" id="heroDrop">
+        <input type="file" accept="application/pdf,.pdf" multiple hidden>
+        <strong>Drop a PDF on the board</strong>
+        <span>or click to choose one. Several at once is fine.</span>
+      </label>
+    </div>
+
+    <figure class="demo">
+      <div class="compare demo-board" id="demo" aria-label="Before and after: drag the duster to compare">
+        <pre class="demo-chalk" aria-hidden="true"><span class="c">// binary search on a sorted array</span>
+<span class="t">int</span> <span class="f">search</span>(<span class="t">vector</span>&lt;<span class="t">int</span>&gt;&amp; a, <span class="t">int</span> key) {
+  <span class="t">int</span> lo = <span class="n">0</span>, hi = a.<span class="f">size</span>() - <span class="n">1</span>;
+  <span class="k">while</span> (lo &lt;= hi) {
+    <span class="t">int</span> mid = lo + (hi - lo) / <span class="n">2</span>;
+    <span class="k">if</span> (a[mid] == key) <span class="k">return</span> mid;
+    <span class="k">if</span> (a[mid] &lt; key) lo = mid + <span class="n">1</span>;
+    <span class="k">else</span> hi = mid - <span class="n">1</span>;
+  }
+  <span class="k">return</span> -<span class="n">1</span>;
+}</pre>
+        <div class="cmp-before" id="demoBefore">
+          <pre class="demo-paper" aria-hidden="true">// binary search on a sorted array
+int search(vector&lt;int&gt;&amp; a, int key) {
+  int lo = 0, hi = a.size() - 1;
+  while (lo &lt;= hi) {
+    int mid = lo + (hi - lo) / 2;
+    if (a[mid] == key) return mid;
+    if (a[mid] &lt; key) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  return -1;
+}</pre>
+        </div>
+        <div class="cmp-handle" id="demoHandle"><span class="duster"></span></div>
+      </div>
+      <figcaption>Drag the duster. Same page, same words: the left is the printout, the right is what you download.</figcaption>
+    </figure>
   </section>
 
   <section id="tools" class="section">
-    <h2>Everything for your PDFs</h2>
-    <div class="grid" id="toolGrid"></div>
+    <h2>On today's board</h2>
+    <div class="tool-list" id="toolGrid"></div>
   </section>
 
-  <section id="how" class="section how">
-    <h2>Why it looks designed dark</h2>
-    <div class="how-grid">
-      <div class="glass card-lite"><b>OKLCH lightness flip</b><p>Only lightness is inverted in a perceptual colour space, so red stays red and blue stays blue. Plain inverts turn red into cyan.</p></div>
-      <div class="glass card-lite"><b>Still a real PDF</b><p>Colours are rewritten inside the PDF itself. Text stays selectable and searchable, and links and bookmarks survive.</p></div>
-      <div class="glass card-lite"><b>Code that reads like an editor</b><p>C, C++, Java, Python, JS and CLRS-style pseudocode are detected and redrawn token by token in your theme.</p></div>
-      <div class="glass card-lite"><b>Photos left alone</b><p>Real photos are detected and untouched. Diagrams and screenshots get the same dark transform.</p></div>
+  <section id="how" class="section why">
+    <h2>Why it isn't just an invert</h2>
+
+    <div class="claim">
+      <div class="claim-text">
+        <h3>Red stays red.</h3>
+        <p>A plain invert flips every colour, so the red carry line in your adder diagram turns cyan. NightPDF only flips
+          lightness, so hues keep their meaning.</p>
+      </div>
+      <div class="proof swatches-proof">
+        <figure>
+          <svg viewBox="0 0 160 90" role="img" aria-label="Printed: red arrow on white"><rect width="160" height="90" fill="#ffffff"/><path d="M24 45h96" stroke="#d0342c" stroke-width="5" stroke-linecap="round"/><path d="M112 33l16 12-16 12" fill="none" stroke="#d0342c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="28" font-family="Hind, sans-serif" font-size="14" fill="#1a1a1a">C1</text></svg>
+          <figcaption>Printed</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 160 90" role="img" aria-label="Plain invert: the arrow becomes cyan on black"><rect width="160" height="90" fill="#000000"/><path d="M24 45h96" stroke="#2fcbd3" stroke-width="5" stroke-linecap="round"/><path d="M112 33l16 12-16 12" fill="none" stroke="#2fcbd3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="28" font-family="Hind, sans-serif" font-size="14" fill="#e5e5e5">C1</text></svg>
+          <figcaption>Plain invert</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 160 90" role="img" aria-label="NightPDF: the arrow stays red on a dark page"><rect width="160" height="90" fill="#181818"/><path d="M24 45h96" stroke="#e5534b" stroke-width="5" stroke-linecap="round"/><path d="M112 33l16 12-16 12" fill="none" stroke="#e5534b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="28" font-family="Hind, sans-serif" font-size="14" fill="#d4d4d4">C1</text></svg>
+          <figcaption>NightPDF</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="claim">
+      <div class="claim-text">
+        <h3>Text stays text.</h3>
+        <p>The colours are rewritten inside the PDF itself rather than taking a picture of each page. You can still
+          search, select and copy, and links and bookmarks keep working.</p>
+      </div>
+      <div class="proof select-proof">
+        <p>The procedure <mark>MERGE-SORT(A, p, r)</mark> sorts the subarray A[p..r] by dividing it into two halves.</p>
+        <span class="proof-note">Selected in the converted file</span>
+      </div>
+    </div>
+
+    <div class="claim">
+      <div class="claim-text">
+        <h3>Code reads like your editor.</h3>
+        <p>Code blocks are found in the page and redrawn token by token, at the same positions, in the theme you pick.</p>
+      </div>
+      <div class="proof code-proof">
+        <pre aria-label="Highlighted pseudocode for merge sort"><span class="an">MERGE-SORT</span>(<span class="v">A</span>, <span class="v">p</span>, <span class="v">r</span>)
+<span class="ln">1</span>  <span class="kw">if</span> <span class="v">p</span> &lt; <span class="v">r</span>
+<span class="ln">2</span>      <span class="v">q</span> <span class="as">=</span> &lfloor;(<span class="v">p</span> + <span class="v">r</span>) / <span class="nu">2</span>&rfloor;
+<span class="ln">3</span>      <span class="an">MERGE-SORT</span>(<span class="v">A</span>, <span class="v">p</span>, <span class="v">q</span>)
+<span class="ln">4</span>      <span class="an">MERGE-SORT</span>(<span class="v">A</span>, <span class="v">q</span> + <span class="nu">1</span>, <span class="v">r</span>)
+<span class="ln">5</span>      <span class="an">MERGE</span>(<span class="v">A</span>, <span class="v">p</span>, <span class="v">q</span>, <span class="v">r</span>)</pre>
+        <p class="proof-note">Pseudocode in the default theme. Also C, C++, Java, Python and JavaScript, in VS Code Dark+,
+          One Dark Pro, Dracula, Monokai or GitHub Dark.</p>
+      </div>
     </div>
   </section>
-
-  <footer id="privacy" class="footer">
-    <p><b>Privacy.</b> Files are processed on this server only and deleted automatically after <span id="ttl">60</span> minutes. Nothing is shared or kept.</p>
-    <p class="muted">Remove watermarks only from documents you own or have permission to edit. Copyright notices are always kept.</p>
-  </footer>
 </main>
 
 <main id="workspace" class="view" hidden>
-  <div class="ws glass">
-    <header class="ws-head">
-      <button class="icon-btn" id="backBtn" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="ws-title"><span class="tile sm" id="wsIcon"></span><div><h2 id="wsName"></h2><p id="wsDesc"></p></div></div>
-    </header>
+  <header class="ws-head">
+    <button class="back" id="backBtn"><span aria-hidden="true">&larr;</span> All tools</button>
+    <div class="ws-title"><h2 id="wsName"></h2><p id="wsDesc"></p></div>
+  </header>
 
-    <div class="ws-body">
-      <div class="col files-col">
-        <label class="drop glass-inset" id="wsDrop">
-          <input type="file" multiple hidden>
-          <div class="drop-icon sm"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
-          <strong id="dropLabel">Add files</strong>
-          <span id="dropHint"></span>
-        </label>
-        <ul class="file-list" id="fileList"></ul>
-        <div class="options" id="options"></div>
-      </div>
-
-      <div class="col preview-col" id="previewCol">
-        <div class="compare glass-inset" id="compare">
-          <div class="cmp-empty" id="cmpEmpty">Add a PDF to see a live before/after preview</div>
-          <img id="imgAfter" alt="After" draggable="false">
-          <div class="cmp-before" id="cmpBefore"><img id="imgBefore" alt="Before" draggable="false"></div>
-          <div class="cmp-handle" id="cmpHandle"><span></span></div>
-          <span class="tag tl">Original</span><span class="tag tr" id="afterTag">Dark</span>
-          <div class="cmp-loading" id="cmpLoading"><i></i></div>
-        </div>
-        <div class="pager">
-          <button class="icon-btn" id="prevPg" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <span id="pgLabel">-</span>
-          <button class="icon-btn" id="nextPg" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-        <p class="preview-note" id="previewNote"></p>
-      </div>
+  <div class="ws-body">
+    <div class="col files-col">
+      <label class="drop" id="wsDrop">
+        <input type="file" multiple hidden>
+        <strong id="dropLabel">Add files</strong>
+        <span id="dropHint"></span>
+      </label>
+      <ul class="file-list" id="fileList"></ul>
+      <div class="options" id="options"></div>
     </div>
 
-    <footer class="ws-foot">
-      <div class="progress" id="progress" hidden>
-        <div class="bar"><i id="progBar"></i></div>
-        <span id="progMsg">Starting...</span>
+    <div class="col preview-col" id="previewCol">
+      <div class="compare" id="compare">
+        <div class="cmp-empty" id="cmpEmpty">Add a PDF to see a live before/after preview</div>
+        <img id="imgAfter" alt="After" draggable="false">
+        <div class="cmp-before" id="cmpBefore"><img id="imgBefore" alt="Before" draggable="false"></div>
+        <div class="cmp-handle" id="cmpHandle"><span class="duster"></span></div>
+        <span class="tag tl">Original</span><span class="tag tr" id="afterTag">Dark</span>
+        <div class="cmp-loading" id="cmpLoading"><i></i></div>
       </div>
-      <div class="result glass-inset" id="result" hidden>
-        <div class="res-ico"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-        <div class="res-text"><b id="resName"></b><span id="resMeta"></span></div>
-        <a class="btn primary" id="resDl" href="#">Download</a>
-        <button class="btn ghost" id="resAgain">Start over</button>
+      <div class="pager">
+        <button class="icon-btn" id="prevPg" aria-label="Previous page">&larr;</button>
+        <span id="pgLabel">-</span>
+        <button class="icon-btn" id="nextPg" aria-label="Next page">&rarr;</button>
       </div>
-      <button class="btn primary big" id="runBtn" disabled>Convert</button>
-    </footer>
+      <p class="preview-note" id="previewNote"></p>
+    </div>
   </div>
+
+  <footer class="ws-foot">
+    <div class="progress" id="progress" hidden>
+      <div class="bar"><i id="progBar"></i></div>
+      <span id="progMsg">Starting...</span>
+    </div>
+    <div class="result" id="result" hidden>
+      <div class="res-text"><b id="resName"></b><span id="resMeta"></span></div>
+      <a class="btn primary" id="resDl" href="#">Download</a>
+      <button class="btn ghost" id="resAgain">Start over</button>
+    </div>
+    <button class="btn primary big" id="runBtn" disabled>Convert</button>
+  </footer>
 </main>
 
-<div class="toasts" id="toasts"></div>
-<script src="app.js?v=3"></script>
+<footer id="privacy" class="ledge">
+  <div class="ledge-inner">
+    <p><b>Your files.</b> They are processed on this server only and wiped after <span id="ttl">60</span> minutes.
+      Nothing is shared or kept.</p>
+    <p>Remove watermarks only from documents you own or have permission to edit. Copyright notices are always kept.</p>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script src="app.js?v=6"></script>
 </body>
 </html>

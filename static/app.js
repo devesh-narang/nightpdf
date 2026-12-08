@@ -14,38 +14,25 @@ const h = (tag, attrs = {}, ...kids) => {
 };
 const svg = (paths) => `<svg viewBox="0 0 24 24">${paths}</svg>`;
 const ICON = {
-  moon: '<path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z"/>',
-  drop: '<path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5z"/><path d="M4 4l16 16"/>',
-  word: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12l1.3 5 1.7-4 1.7 4 1.3-5"/>',
-  office: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
-  image: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.7"/><path d="M21 16l-5-5-9 9"/>',
-  images: '<rect x="6" y="3" width="15" height="13" rx="2"/><path d="M3 8v11a2 2 0 0 0 2 2h11"/><path d="M21 13l-4-4-6 6"/>',
-  merge: '<path d="M7 4v5a5 5 0 0 0 5 5h0a5 5 0 0 1 5 5v1"/><path d="M17 4v5a5 5 0 0 1-5 5"/><path d="M14 17l3 3 3-3"/>',
-  split: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/>',
-  compress: '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
-  rotate: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
-  lock: '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
-  unlock: '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5"/>',
-  text: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', down: '<path d="M12 5v14M18 13l-6 6-6-6"/>',
 };
 const TOOLS = [
-  { id: "dark", name: "Dark Mode", icon: "moon", accept: "pdf", multi: true, preview: true, feature: true,
+  { id: "dark", name: "Dark Mode", accept: "pdf", multi: true, preview: true, feature: true,
     desc: "Hue-preserving dark mode with VS Code-style code highlighting. Text stays selectable.", run: "Convert to dark" },
-  { id: "watermark", name: "Remove Watermark", icon: "drop", accept: "pdf", multi: true, preview: true,
+  { id: "watermark", name: "Remove Watermark", accept: "pdf", multi: true, preview: true, feature: true,
     desc: "Strip stamped text, layers and transparent overlays without touching body text.", run: "Remove watermark", afterTag: "Clean" },
-  { id: "pdf2word", name: "PDF to Word", icon: "word", accept: "pdf", multi: true, desc: "Editable .docx that keeps the layout.", run: "Convert to Word" },
-  { id: "office2pdf", name: "Office to PDF", icon: "office", accept: "office", multi: true, needs: "office",
+  { id: "pdf2word", name: "PDF to Word", accept: "pdf", multi: true, desc: "Editable .docx that keeps the layout.", run: "Convert to Word" },
+  { id: "office2pdf", name: "Office to PDF", accept: "office", multi: true, needs: "office",
     desc: "Word, PowerPoint and Excel to PDF.", run: "Convert to PDF" },
-  { id: "pdf2img", name: "PDF to JPG / PNG", icon: "image", accept: "pdf", multi: true, desc: "Every page as a crisp image.", run: "Convert to images" },
-  { id: "img2pdf", name: "Images to PDF", icon: "images", accept: "image", multi: true, order: true, desc: "Combine photos and scans into one PDF.", run: "Create PDF" },
-  { id: "merge", name: "Merge PDFs", icon: "merge", accept: "pdf", multi: true, order: true, min: 2, desc: "Join several PDFs in the order you want.", run: "Merge" },
-  { id: "split", name: "Split PDF", icon: "split", accept: "pdf", desc: "Extract page ranges or every page.", run: "Split" },
-  { id: "compress", name: "Compress", icon: "compress", accept: "pdf", multi: true, desc: "Shrink scans and image-heavy files.", run: "Compress" },
-  { id: "rotate", name: "Rotate", icon: "rotate", accept: "pdf", multi: true, desc: "Turn all or selected pages.", run: "Rotate" },
-  { id: "protect", name: "Protect", icon: "lock", accept: "pdf", multi: true, desc: "Add an AES-256 password.", run: "Protect" },
-  { id: "unlock", name: "Unlock", icon: "unlock", accept: "pdf", multi: true, desc: "Remove a password you know.", run: "Unlock" },
-  { id: "pdf2text", name: "PDF to Text", icon: "text", accept: "pdf", multi: true, desc: "Plain text, page by page.", run: "Extract text" },
+  { id: "pdf2img", name: "PDF to JPG / PNG", accept: "pdf", multi: true, desc: "Every page as a crisp image.", run: "Convert to images" },
+  { id: "img2pdf", name: "Images to PDF", accept: "image", multi: true, order: true, desc: "Combine photos and scans into one PDF.", run: "Create PDF" },
+  { id: "merge", name: "Merge PDFs", accept: "pdf", multi: true, order: true, min: 2, desc: "Join several PDFs in the order you want.", run: "Merge" },
+  { id: "split", name: "Split PDF", accept: "pdf", desc: "Extract page ranges or every page.", run: "Split" },
+  { id: "compress", name: "Compress", accept: "pdf", multi: true, desc: "Shrink scans and image-heavy files.", run: "Compress" },
+  { id: "rotate", name: "Rotate", accept: "pdf", multi: true, desc: "Turn all or selected pages.", run: "Rotate" },
+  { id: "protect", name: "Protect", accept: "pdf", multi: true, desc: "Add an AES-256 password.", run: "Protect" },
+  { id: "unlock", name: "Unlock", accept: "pdf", multi: true, desc: "Remove a password you know.", run: "Unlock" },
+  { id: "pdf2text", name: "PDF to Text", accept: "pdf", multi: true, desc: "Plain text, page by page.", run: "Extract text" },
 ];
 const ACCEPT = { pdf: ".pdf,application/pdf", image: "image/*,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.gif",
   office: ".doc,.docx,.odt,.rtf,.ppt,.pptx,.odp,.xls,.xlsx,.ods,.txt" };
@@ -75,17 +62,12 @@ function renderGrid() {
   g.innerHTML = "";
   for (const t of TOOLS) {
     const off = t.needs === "office" && !caps.office;
-    const card = h("button", { class: "tool glass" + (t.feature ? " feature" : "") + (off ? " disabled" : ""),
-      onclick: () => off ? toast("Office conversion needs LibreOffice installed on the server.") : (location.hash = "#/tool/" + t.id) },
-      h("span", { class: "tile", html: svg(ICON[t.icon]) }),
-      h("div", {}, h("b", {}, t.name), h("p", {}, t.desc)));
-    if (off) card.append(h("span", { class: "badge" }, "Needs LibreOffice"));
-    if (t.feature) {
-      card.append(h("div", { class: "mini", html:
-        `<div class="light">int sum(vector&lt;int&gt; v) {\n  int s = 0;\n  for (int x : v)\n    s += x; // add\n  return s;\n}</div>` +
-        `<div class="dark"><span class="t">int</span> <span class="f">sum</span>(vector&lt;<span class="t">int</span>&gt; <span class="v">v</span>) {\n  <span class="t">int</span> <span class="v">s</span> = <span class="n">0</span>;\n  <span class="k">for</span> (<span class="t">int</span> <span class="v">x</span> : <span class="v">v</span>)\n    <span class="v">s</span> += <span class="v">x</span>; <span class="c">// add</span>\n  <span class="k">return</span> <span class="v">s</span>;\n}</div>` }));
-    }
-    g.append(card);
+    const row = h("button", { class: "tool" + (t.feature ? " feature" : "") + (off ? " disabled" : ""), type: "button",
+      "aria-disabled": off ? "true" : false,
+      onclick: () => off ? toast("Office to PDF needs LibreOffice installed on the server.", true) : (location.hash = "#/tool/" + t.id) },
+      h("b", {}, t.name), h("span", { class: "go", "aria-hidden": "true" }, "→"), h("p", {}, t.desc));
+    if (off) row.append(h("span", { class: "need" }, "Needs LibreOffice on the server"));
+    g.append(row);
   }
 }
 function bindDrop(label, onFiles) {
@@ -127,7 +109,6 @@ function openTool(id) {
   }
   $("#home").hidden = true; $("#workspace").hidden = false;
   window.scrollTo({ top: 0 });
-  $("#wsIcon").innerHTML = svg(ICON[t.icon]);
   $("#wsName").textContent = t.name; $("#wsDesc").textContent = t.desc;
   $("#dropLabel").textContent = t.multi ? "Add files" : "Add a file";
   $("#dropHint").textContent = `${KIND_LABEL[t.accept]}${t.multi ? "s" : ""} · up to ${caps.max_mb} MB each`;
@@ -353,7 +334,7 @@ function renderWm() {
     const kind = { header: "repeated line", image: "image", layer: "layer", artifact: "marked", text: "stamp" }[c.kind];
     checks.append(h("label", { class: "check" }, cb, h("span", { class: "lbl", title: c.label }, c.label), h("em", {}, `${kind} · ${c.pages}p`)));
   }
-  box.append(opt("Detected - tick what to remove", checks));
+  box.append(opt("Found in this file: tick what to remove", checks));
 }
 const wmIds = () => {
   const list = S.wm[S.files[S.active]?.id];
@@ -400,7 +381,7 @@ async function refreshPreview() {
     const bits = [];
     if (rep.code_blocks) bits.push(`${rep.code_blocks} code block${rep.code_blocks > 1 ? "s" : ""} (${Object.keys(rep.languages || {}).join(", ")})`);
     if (rep.inline) bits.push(`${rep.inline} inline code`);
-    $("#previewNote").textContent = bits.length ? "This page: " + bits.join(" · ") : "Drag the handle to compare";
+    $("#previewNote").textContent = bits.length ? "This page: " + bits.join(" · ") : "Drag the duster to compare";
   } catch (e) {
     if (token === S.pvToken) toast(e.message, true);
   } finally {
@@ -409,27 +390,30 @@ async function refreshPreview() {
 }
 $("#prevPg").addEventListener("click", () => { S.page = Math.max(0, S.page - 1); refreshPreview(); });
 $("#nextPg").addEventListener("click", () => { S.page += 1; refreshPreview(); });
-(function compareSlider() {
-  const cmp = $("#compare");
-  let drag = false;
-  const setX = (clientX) => {
-    const r = cmp.getBoundingClientRect();
-    const p = Math.min(100, Math.max(0, (100 * (clientX - r.left)) / r.width));
-    $("#cmpBefore").style.clipPath = `inset(0 ${100 - p}% 0 0)`;
-    $("#cmpHandle").style.left = p + "%";
+function duster(box, before, handle) {
+  let drag = false, pos = 50;
+  const put = (p) => {
+    pos = Math.min(100, Math.max(0, p));
+    before.style.clipPath = `inset(0 ${100 - pos}% 0 0)`;
+    handle.style.left = pos + "%";
+    box.setAttribute("aria-valuenow", Math.round(pos));
   };
-  cmp.addEventListener("pointerdown", (e) => { drag = true; cmp.setPointerCapture(e.pointerId); setX(e.clientX); });
-  cmp.addEventListener("pointermove", (e) => drag && setX(e.clientX));
-  cmp.addEventListener("pointerup", () => (drag = false));
-  cmp.addEventListener("keydown", (e) => {
-    const cur = parseFloat($("#cmpHandle").style.left || "50");
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      const r = cmp.getBoundingClientRect();
-      setX(r.left + (r.width * (cur + (e.key === "ArrowLeft" ? -5 : 5))) / 100);
-    }
+  const fromX = (clientX) => { const r = box.getBoundingClientRect(); put((100 * (clientX - r.left)) / r.width); };
+  box.addEventListener("pointerdown", (e) => { drag = true; box.setPointerCapture(e.pointerId); fromX(e.clientX); });
+  box.addEventListener("pointermove", (e) => drag && fromX(e.clientX));
+  box.addEventListener("pointerup", () => (drag = false));
+  box.addEventListener("pointercancel", () => (drag = false));
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); put(pos + (e.key === "ArrowLeft" ? -5 : 5)); }
   });
-  cmp.tabIndex = 0;
-})();
+  Object.assign(box, { tabIndex: 0 });
+  box.setAttribute("role", "slider");
+  box.setAttribute("aria-valuemin", "0"); box.setAttribute("aria-valuemax", "100");
+  if (!box.hasAttribute("aria-label")) box.setAttribute("aria-label", "Drag to compare the original and the result");
+  put(50);
+}
+duster($("#compare"), $("#cmpBefore"), $("#cmpHandle"));
+duster($("#demo"), $("#demoBefore"), $("#demoHandle"));
 
 /* ------------------------------------------------------------ run */
 function updateRun() {
@@ -477,7 +461,8 @@ async function poll(jid) {
     }
     if (S.tool === "dark" && reps.length) {
       const cb = reps.reduce((a, r) => a + r.code_blocks, 0);
-      meta += ` · ${reps.reduce((a, r) => a + r.pages, 0)} pages` + (cb ? ` · ${cb} code blocks highlighted` : "");
+      const pg = reps.reduce((a, r) => a + r.pages, 0);
+      meta += ` · ${pg} page${pg === 1 ? "" : "s"}` + (cb ? ` · ${cb} code block${cb === 1 ? "" : "s"} highlighted` : "");
     }
     $("#resMeta").textContent = meta;
     $("#resDl").href = `/api/jobs/${jid}/download`;
@@ -496,6 +481,7 @@ bindDrop($("#wsDrop"), (files) => addFiles(files));
 (async () => {
   try { caps = await api("/api/capabilities", null, "GET"); } catch { toast("Server not reachable", true); }
   $("#ttl").textContent = caps.ttl_min;
+  $("#boardDate").textContent = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   renderGrid();
   route();
 })();
